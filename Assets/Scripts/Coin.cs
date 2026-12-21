@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    public float RotationSpeed=100f;
+    public AudioClip CollectSound;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+     transform.Rotate(Vector3.up * RotationSpeed * Time.deltaTime, Space.World);
+    }
+
+    private void OnTriggerEnter(Collider other){
+        if(other.CompareTag("Player")){
+            if(CollectSound != null){
+                AudioSource.PlayClipAtPoint(
+                    CollectSound,
+                    transform.position
+                );
+            }
+            Destroy(gameObject);
+        }
+    }
+}
