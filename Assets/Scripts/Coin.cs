@@ -3,6 +3,7 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     public float RotationSpeed=100f;
+    private bool isCollected = false;
     public AudioClip CollectSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,7 +18,9 @@ public class Coin : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other){
-        if(other.CompareTag("Player")){
+        if(other.CompareTag("Player") && !isCollected){
+            isCollected = true;
+            Score.Instance.AddScore(10);
             if(CollectSound != null){
                 AudioSource.PlayClipAtPoint(
                     CollectSound,
