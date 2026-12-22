@@ -22,7 +22,7 @@ I made my first game in Unity a which is a driving simulator where you can drive
 - D - Right
 
 ## Assets
-I picked 3D assets from the 3D party providers.
+I picked 3D assets from the third party providers.
 
 ## AI Note 
 I only AI for research purpose and it is used in very less amount.
