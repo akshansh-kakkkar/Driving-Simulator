@@ -10,7 +10,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     public float idlePitch = 0.8f;
     public float maximumPitch = 1.8f;
     public AudioSource tyreAudio;
-
+    public float fallLimit = -5f;
     void Start()
     {
       MoveAction.Enable();  
@@ -19,6 +19,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
     void Update()
 
     {   
+        if(transform.position.y < fallLimit){
+            Respawnscript.Instance.EndGame(false);
+            return;
+        }
         MoveInput = MoveAction.ReadValue<Vector2>();
         float targetPitch = Mathf.Lerp(idlePitch, maximumPitch, Mathf.Abs(MoveInput.y));
         engineAudio.pitch = Mathf.Lerp(engineAudio.pitch, targetPitch, Time.deltaTime * 3f);

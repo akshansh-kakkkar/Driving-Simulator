@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Respawnscript : MonoBehaviour
 {
@@ -16,42 +17,53 @@ public class Respawnscript : MonoBehaviour
     {
         Instance = this;
     }
-    
+
     void Start()
     {
-     totalCoins = FindObjectsByType<Coin>(
-        FindObjectsSortMode.None
-     ).Length;
+        totalCoins = FindObjectsByType<Coin>(
+           FindObjectsSortMode.None
+        ).Length;
 
-     resultPanel.SetActive(false);
+        resultPanel.SetActive(false);
 
     }
-    
-    public void CollectCoins(){
-        if(gameEnded) return;
+
+    public void CollectCoins()
+    {
+        if (gameEnded) return;
         collectedCoins++;
-        if(collectedCoins >= totalCoins){
+        if (collectedCoins >= totalCoins)
+        {
             EndGame(true);
         }
     }
-    public void EndGame(bool won){
-        if(gameEnded) return;
+    public void EndGame(bool won)
+    {
+        if (gameEnded) return;
         gameEnded = true;
         player.enabled = false;
-        if(player.engineAudio != null){
+        if (player.engineAudio != null)
+        {
             player.engineAudio.Stop();
         }
-        if(player.tyreAudio != null){
+        if (player.tyreAudio != null)
+        {
             player.tyreAudio.Stop();
         }
         resultPanel.SetActive(true);
 
-        if(won){
+        if (won)
+        {
             resultText.text = "You Win!";
+            resultPanel.GetComponent<Image>().color = new Color(0f, 0.7f, 0.2f, 0.85f);
             Invoke(nameof(RestartGame), 3f);
 
-        }else {
+        }
+        else
+        {
             resultText.text = "You loose!";
+            resultPanel.GetComponent<Image>().color = new Color(0.8f, 0f, 0f, 0.85f);
+
         }
     }
     public void RestartGame()
