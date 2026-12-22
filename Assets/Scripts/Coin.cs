@@ -18,9 +18,10 @@ public class Coin : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other){
-        if(other.CompareTag("Player") && !isCollected){
+        if(other.CompareTag("Player") && !isCollected && !Respawnscript.Instance.gameEnded){
             isCollected = true;
             Score.Instance.AddScore(10);
+            Respawnscript.Instance.CollectCoins();
             if(CollectSound != null){
                 AudioSource.PlayClipAtPoint(
                     CollectSound,

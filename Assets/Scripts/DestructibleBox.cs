@@ -9,7 +9,7 @@ public class DestructibleBox : MonoBehaviour
     private void OnTriggerEnter(Collider other){
 
 
-        if(other.CompareTag("Player"))
+        if(other.CompareTag("Player") && !Respawnscript.Instance.gameEnded)
         {
             Instantiate(
                 explosionEffect,
@@ -21,6 +21,8 @@ public class DestructibleBox : MonoBehaviour
                 explosionSound,
                 transform.position
             );
+            
+            Respawnscript.Instance.EndGame(false);
 
            Destroy(gameObject);
         }
